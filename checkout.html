@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إتمام الطلب | زاد للكهرباء والعدد</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .checkout {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 22px;
+        box-shadow: 0 10px 35px rgba(8, 43, 104, 0.08);
+      }
+
+      .checkout h1 {
+        color: #082b68;
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+      }
+
+      .checkout h2 {
+        color: #082b68;
+        font-size: 1.1rem;
+        margin: 25px 0 15px;
+      }
+
+      .order-product {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        padding: 15px;
+        background: #f5f7fb;
+        border-radius: 15px;
+      }
+
+      .order-product img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: white;
+      }
+
+      .order-product h3 {
+        color: #082b68;
+        font-size: 1rem;
+      }
+
+      .order-product p {
+        color: #b18e00;
+        font-weight: 800;
+      }
+
+      .checkout label {
+        display: block;
+        margin: 14px 0 6px;
+        font-weight: 700;
+        color: #17243a;
+      }
+
+      .checkout input,
+      .checkout textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #dce2eb;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 15px;
+        outline: none;
+      }
+
+      .checkout input:focus,
+      .checkout textarea:focus {
+        border-color: #082b68;
+      }
+
+      .checkout textarea {
+        resize: vertical;
+        min-height: 85px;
+      }
+
+      .total {
+        display: flex;
+        justify-content: space-between;
+        margin: 22px 0;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+        font-weight: 900;
+        color: #082b68;
+      }
+
+      .confirm-order {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        background: #dc2626;
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .confirm-order:hover {
+        background: #b91c1c;
+      }
+
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #082b68;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="checkout">
+      <h1>إتمام الطلب</h1>
+      <p>راجع المنتج واكتب بيانات التوصيل.</p>
+
+      <h2>المنتج المختار</h2>
+
+      <div class="order-product">
+        <img id="productImage" src="" alt="المنتج" />
+        <div>
+          <h3 id="productName"></h3>
+          <p id="productPrice"></p>
+        </div>
+      </div>
+
+      <h2>بيانات التوصيل</h2>
+
+      <form id="checkoutForm">
+        <label>الاسم بالكامل</label>
+        <input
+          type="text"
+          id="customerName"
+          required
+          placeholder="اكتب اسمك بالكامل"
+        />
+
+        <label>رقم الموبايل</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          required
+          placeholder="01xxxxxxxxx"
+          pattern="01[0-9]{9}"
+        />
+
+        <label>المحافظة</label>
+        <input type="text" id="governorate" required placeholder="المحافظة" />
+
+        <label>العنوان بالتفصيل</label>
+        <textarea
+          id="address"
+          required
+          placeholder="المنطقة، الشارع، رقم العمارة والشقة"
+        ></textarea>
+
+        <div class="total">
+          <span>المنتج</span>
+          <span id="totalPrice"></span>
+        </div>
+
+        <button type="submit" class="confirm-order">تأكيد الطلب</button>
+      </form>
+
+      <a href="index.html" class="back-link"> العودة للتسوق </a>
+    </main>
+
+    <script>
+      const product = JSON.parse(
+        sessionStorage.getItem("zadOrderProduct") || "null",
+      );
+
+      if (!product) {
+        document.querySelector(".checkout").innerHTML =
+          '<h2>لم يتم اختيار منتج</h2><a href="index.html">العودة للمتجر</a>';
+      } else {
+        document.getElementById("productImage").src = product.image;
+        document.getElementById("productName").textContent = product.name;
+        document.getElementById("productPrice").textContent = product.price;
+        document.getElementById("totalPrice").textContent = product.price;
+      }
+
+      document
+        .getElementById("checkoutForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (!product) return;
+
+          const name = document.getElementById("customerName").value.trim();
+          const phone = document.getElementById("customerPhone").value.trim();
+          const governorate = document
+            .getElementById("governorate")
+            .value.trim();
+          const address = document.getElementById("address").value.trim();
+
+          const message = `
+            طلب جديد من موقع زاد
+            المنتج: ${product.name}
+            السعر: ${product.price}
+            الاسم: ${name}
+            الموبايل: ${phone}
+            المحافظة: ${governorate}
+            العنوان: ${address}`;
+
+          window.open(
+            "https://wa.me/201040896815?text=" + encodeURIComponent(message),
+            "_blank",
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>عدد الورش | زاد للكهرباء والعدد</title>
+
+    <meta
+      name="description"
+      content="تصفح أدوات وعدد الورش ومستلزمات الصيانة من زاد للكهرباء والعدد."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #082b68;
+        --navy-deep: #061e4a;
+        --yellow: #ffdf00;
+        --ink: #17243a;
+        --muted: #647187;
+        --soft: #f5f7fb;
+        --line: #e5eaf2;
+        --green: #19bd55;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.8;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      .container {
+        width: min(1160px, 92%);
+        margin: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 20px rgba(8, 43, 104, 0.06);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav-wrap {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--navy);
+      }
+
+      .brand-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        background: var(--yellow);
+        display: grid;
+        place-items: center;
+        font-size: 27px;
+        font-weight: 900;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 900;
+        line-height: 1.4;
+      }
+
+      .brand small {
+        color: #b18e00;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .back-link {
+        color: var(--navy);
+        font-weight: 800;
+        padding: 9px 18px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        transition: 0.25s;
+      }
+
+      .back-link:hover {
+        background: var(--navy);
+        color: white;
+      }
+
+      /* Hero */
+      .page-hero {
+        padding: 65px 0 55px;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 223, 0, 0.12),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #f5f7fb, #fff);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .page-kicker {
+        display: inline-block;
+        padding: 5px 17px;
+        border-radius: 30px;
+        color: #9b7d00;
+        background: rgba(255, 223, 0, 0.14);
+        font-size: 0.85rem;
+        font-weight: 800;
+      }
+
+      .page-hero h1 {
+        color: var(--navy);
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 900;
+        margin: 12px 0 5px;
+      }
+
+      .page-hero h1 span {
+        color: #c49e00;
+      }
+
+      .page-hero p {
+        color: var(--muted);
+        max-width: 600px;
+        margin: auto;
+        font-size: 0.95rem;
+      }
+
+      /* Products section */
+      .products-section {
+        padding: 65px 0 85px;
+      }
+
+      .section-title {
+        margin-bottom: 25px;
+      }
+
+      .section-title h2 {
+        color: var(--navy);
+        font-size: 1.6rem;
+        font-weight: 900;
+      }
+
+      .section-title p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Search */
+      .search-box {
+        position: relative;
+        margin-bottom: 25px;
+      }
+
+      .search-box input {
+        width: 100%;
+        height: 55px;
+        padding: 0 50px 0 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        outline: none;
+        font-size: 0.95rem;
+        background: var(--soft);
+        transition: 0.25s;
+      }
+
+      .search-box input:focus {
+        border-color: var(--navy);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(8, 43, 104, 0.06);
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+      }
+
+      /* Filters */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .filter-btn {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--navy);
+        padding: 8px 19px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 800;
+        transition: 0.25s;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: white;
+      }
+
+      /* Product grid */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .product-card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        background: white;
+        transition: 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 18px 40px rgba(8, 43, 104, 0.11);
+        border-color: rgba(8, 43, 104, 0.2);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        position: relative;
+        border-radius: 18px 18px 0 0;
+        background: #fff;
+      }
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.5s ease;
+      }
+
+      .product-image span {
+        font-size: 5rem;
+        transition: transform 0.35s;
+      }
+      .product-card:hover .product-image img {
+        transform: scale(1.08);
+      }
+
+      .product-card:hover .product-image span {
+        transform: scale(1.12) rotate(-5deg);
+      }
+
+      .product-tag {
+        position: absolute;
+        top: 13px;
+        right: 13px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: var(--yellow);
+        color: var(--navy);
+        font-size: 0.72rem;
+        font-weight: 900;
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .product-category {
+        color: #b18e00;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .product-info h3 {
+        color: var(--navy);
+        font-size: 1.1rem;
+        font-weight: 900;
+        margin: 5px 0;
+      }
+
+      .product-info p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        min-height: 52px;
+      }
+
+      .product-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 17px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+
+      .price {
+        color: var(--navy);
+        font-weight: 900;
+        font-size: 1.3rem;
+      }
+
+      .ask-btn {
+        background: var(--green);
+        color: white;
+        padding: 9px 13px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        transition: 0.25s;
+      }
+
+      .ask-btn:hover {
+        background: #119b43;
+        transform: translateY(-2px);
+      }
+
+      .empty-message {
+        display: none;
+        text-align: center;
+        padding: 40px 15px;
+        color: var(--muted);
+        background: var(--soft);
+        border-radius: 15px;
+        grid-column: 1 / -1;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--navy-deep);
+        color: rgba(255, 255, 255, 0.75);
+        text-align: center;
+        padding: 28px 0;
+      }
+
+      .site-footer strong {
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      .site-footer span {
+        color: var(--yellow);
+      }
+
+      .site-footer p {
+        font-size: 0.8rem;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 850px) {
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 580px) {
+        .nav-wrap {
+          min-height: 68px;
+        }
+
+        .brand-logo {
+          width: 44px;
+          height: 44px;
+          font-size: 23px;
+        }
+
+        .brand strong {
+          font-size: 0.9rem;
+        }
+
+        .back-link {
+          padding: 7px 11px;
+          font-size: 0.78rem;
+        }
+
+        .page-hero {
+          padding: 48px 0 40px;
+        }
+
+        .products-section {
+          padding: 45px 0 60px;
+        }
+
+        .products-grid {
+          grid-template-columns: 1fr;
+          gap: 17px;
+        }
+
+        .product-image {
+          height: 100px;
+        }
+
+        .filters {
+          gap: 7px;
+        }
+
+        .filter-btn {
+          padding: 7px 13px;
+          font-size: 0.78rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+    <script src="../order.js"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="../index.html" class="brand">
+          <div class="brand-logo">زاد</div>
+          <div>
+            <strong>زاد للكهرباء والعدد</strong>
+            <small>اطلب والباقي علينا</small>
+          </div>
+        </a>
+
+        <a href="../index.html#categories" class="back-link">
+          ← العودة للأقسام
+        </a>
+      </div>
+    </header>
+
+    <!-- Products -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>منتجات القسم</h2>
+          <p>ابحث عن المنتج أو اختر التصنيف المناسب.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="productSearch"
+            placeholder="ابحث عن منتج..."
+            aria-label="ابحث عن منتج"
+          />
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="electric">لمبات</button>
+          <button class="filter-btn" data-filter="hand">كشافات</button>
+          <button class="filter-btn" data-filter="accessories">ليدات</button>
+        </div>
+
+        <!-- Product cards -->
+        <div class="products-grid" id="productsGrid">
+          <article class="product-card" data-category="electric">
+            <div class="product-image">
+              <img src="../images/image.png" alt="ezz al-arab" />
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">لمبات</span>
+              <h3>لمبة عز العرب 10 وات</h3>
+              <p>
+                لمبه 10 وات اضاءه لون ابيض ماركه عز العرب ضمان عامين استبدال من
+                الامبراطور جروب
+              </p>
+
+              <div class="product-bottom">
+                <span class="price">45ج.م</span>
+
+                <a href="#" class="ask-btn"> اطلب دلوقتي </a>
+              </div>
+            </div>
+          </article>
+
+          <div class="empty-message" id="emptyMessage">
+            لم يتم العثور على منتجات مطابقة لبحثك.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <strong>زاد <span>للكهرباء والعدد</span></strong>
+        <p>كل اللي تحتاجه للكهرباء والورش.</p>
+        <p>© 2026 جميع الحقوق محفوظة لزاد.</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      const searchInput = document.getElementById("productSearch");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const productCards = document.querySelectorAll(".product-card");
+      const emptyMessage = document.getElementById("emptyMessage");
+
+      let currentFilter = "all";
+
+      function filterProducts() {
+        const searchValue = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach((card) => {
+          const category = card.dataset.category;
+          const text = card.textContent.toLowerCase();
+
+          const matchesCategory =
+            currentFilter === "all" || category === currentFilter;
+
+          const matchesSearch = text.includes(searchValue);
+
+          const visible = matchesCategory && matchesSearch;
+
+          card.style.display = visible ? "" : "none";
+
+          if (visible) visibleCount++;
+        });
+
+        emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+
+          button.classList.add("active");
+          currentFilter = button.dataset.filter;
+
+          filterProducts();
+        });
+      });
+
+      searchInput.addEventListener("input", filterProducts);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+ابعت بيانات العميل في اوبجيكت 
+const data = {
+  email,
+  name,
+  phone,
+  address,
+  government,
+  product: {
+    productID,
+    amount,
+  },
+}; 
+
+add product (owner | admin): 
+const data = {
+  email,
+  product: {
+    name,
+    amount,
+    price,
+    cost,
+    barcode,
+    photo
+  },
+}
